@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.livetrans.apple-asr</string>
+<key>CFBundleName</key><string>LiveTrans Speech</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>LiveTrans uses on-device speech recognition to display live English classroom captions.</string>
+<key>NSMicrophoneUsageDescription</key><string>LiveTrans captures classroom audio for live bilingual captions.</string>
+<key>CFBundleVersion</key><string>49</string>
+<key>CFBundleShortVersionString</key><string>0.4.9</string>
+<key>NSHumanReadableCopyright</key><string>© 2026 Zephyr Chen</string>
+</dict></plist>

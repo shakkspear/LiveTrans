@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.livetrans.audio</string>
+<key>CFBundleName</key><string>LiveTrans Audio</string>
+<key>CFBundleExecutable</key><string>LiveTransAudio</string>
+<key>CFBundleVersion</key><string>49</string>
+<key>CFBundleShortVersionString</key><string>0.4.9</string>
+<key>NSAudioCaptureUsageDescription</key><string>LiveTrans captures playback from your computer or a selected app to create lecture captions and translations. No screen images are recorded.</string>
+</dict></plist>

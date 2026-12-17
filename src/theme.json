@@ -1,0 +1,36 @@
+{
+  "caption_motion": {
+    "word_ms": 300, "correction_ms": 160, "curve": [0.2, 0.8, 0.2, 1],
+    "correction_curve": [0, 0, 0.58, 1], "blur_px": 6, "rise_em": 0.12,
+    "live_stagger_ms": 40, "live_cap_ms": 200, "sentence_stagger_ms": 20, "sentence_cap_ms": 300
+  },
+  "neutral": {
+    "dark": {
+      "bg": "#0c0e13", "panel": "#151922", "panel2": "#1b2030", "line": "#262c38",
+      "muted": "#9aa3b2", "dim": "#5d6676", "ok": "#46a758", "bad": "#e5484d",
+      "button-fg": "#1a1405", "scrim": "rgba(0,0,0,.6)"
+    },
+    "light": {
+      "bg": "#f7f5f0", "panel": "#ffffff", "panel2": "#efece5", "line": "#e2ddd3",
+      "muted": "#625e57", "dim": "#8f8a81", "ok": "#2f7d3f", "bad": "#c4282d",
+      "button-fg": "#ffffff", "scrim": "rgba(42,35,27,.37)"
+    }
+  },
+  "accent": {
+    "amber":      {"dark": ["#f2b84b", "#f2c879"], "light": ["#9a5c0e", "#734300"]},
+    "sakura":     {"dark": ["#f5a3c0", "#feb1cb"], "light": ["#c4447c", "#b23d70", "#b23d70", "#d25188"]},
+    "rose":       {"dark": ["#d9a0a6", "#fdb4bc"], "light": ["#ae5e72", "#a35166", "#a35166", "#bc6f81"]},
+    "sage":       {"dark": ["#9dc4a4", "#95dfa5"], "light": ["#3d774a", "#055a27"]},
+    "mist":       {"dark": ["#93b5e1", "#a8ceff"], "light": ["#2f64a3", "#004c98"]},
+    "lavender":   {"dark": ["#b8a5f2", "#cec0ff"], "light": ["#6a4fcb", "#5b3a9b"]},
+    "terracotta": {"dark": ["#ee9a7c", "#feb79e"], "light": ["#b4492c", "#893007"]},
+    "graphite":   {"dark": ["#c9cdd4", "#c0cbdf"], "light": ["#4a4f57", "#434d61"]}
+  },
+  "text": {
+    "snow":  {"dark": "#eef1f6", "light": "#15171c"},
+    "ivory": {"dark": "#f3ecdd", "light": "#2a231b"},
+    "moon":  {"dark": "#dce6f2", "light": "#1c2a3e"},
+    "blush": {"dark": "#fbe4ec", "light": "#4a2333"}
+  },
+  "dark_amber": {"brand-start": "#f6c660", "brand-end": "#d9902c", "pause": "#ffd166"}
+}

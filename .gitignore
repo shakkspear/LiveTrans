@@ -1,0 +1,19 @@
+# 编译产物（每次安装时在本机重新编译，不进版本库）
+__pycache__/
+*.pyc
+.build/
+build/
+native/overlay/实时字幕.app/
+native/apple_asr/apple-asr
+src/__pycache__/
+src/*.pyc
+launcher-stage.app/
+
+# 手动备份（统一改用 git 管理历史；旧备份在 ../历史版本/源码备份-至v0.3.3/）
+*.bak*
+
+# 个人配置、密钥、系统杂项
+config.json
+config.lock
+*.log
+.DS_Store

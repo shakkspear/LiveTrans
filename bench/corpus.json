@@ -1,0 +1,72 @@
+{
+  "_about": "LiveTrans 评测语料：8 段模拟护理课讲稿（人工撰写，非真实课堂录音）。text 是标准答案；terms 是讲稿里实际说到的领域术语（用来算术语命中率）；slide_terms 模拟这节课课件里的术语表（比实际说到的多，含没讲到的干扰词）。",
+  "lectures": [
+    {
+      "id": "L1_deterioration",
+      "voice": "Karen",
+      "text": "Okay, let's get started. Today we're looking at the deteriorating patient, which is honestly one of the most important things you'll learn this term. In Queensland we use the adult deterioration detection system, and you'll see it on every observation chart. So when you take a set of vital signs, you're looking at respiratory rate, oxygen saturation, blood pressure, heart rate, temperature and level of consciousness. Now, the single best early warning sign is a rising respiratory rate. A patient who is becoming tachypnoeic is often compensating for something, maybe sepsis, maybe a pulmonary embolism. If the score triggers a medical emergency team call, you don't wait for the doctor to wander past. You escalate. And when you escalate, you use ISBAR, so introduction, situation, background, assessment and recommendation. Keep it short. Tell them the patient is hypotensive, tell them the trend, and tell them what you need. Right, any questions before we move on to hypovolaemic shock?",
+      "terms": ["deteriorating", "deterioration", "observation", "respiratory", "saturation", "consciousness", "tachypnoeic", "sepsis", "pulmonary", "embolism", "ISBAR", "hypotensive", "hypovolaemic"],
+      "slide_terms": ["deteriorating patient", "Q-ADDS", "adult deterioration detection system", "vital signs", "respiratory rate", "oxygen saturation", "level of consciousness", "tachypnoeic", "sepsis", "pulmonary embolism", "medical emergency team", "ISBAR", "hypotensive", "hypovolaemic shock", "AVPU", "capillary refill", "lactate", "Between the Flags", "cardiogenic shock", "MET call"]
+    },
+    {
+      "id": "L2_cardiac_pharm",
+      "voice": "Daniel (English (UK))",
+      "text": "Right, so this week is cardiac pharmacology. Let's start with beta blockers like metoprolol. They slow the heart rate and reduce myocardial oxygen demand, so before you give metoprolol you always check the apical pulse. If the heart rate is under sixty, you hold the dose and you document why. Next, anticoagulants. Warfarin is monitored with the INR, and for most patients with atrial fibrillation the target range is two to three. Enoxaparin is given subcutaneously, usually into the abdomen, and you don't expel the air bubble from the prefilled syringe. Then we've got digoxin, which has a very narrow therapeutic index. Signs of digoxin toxicity include nausea, visual disturbances and bradycardia, and the risk goes up when the patient is also hypokalaemic. Finally, glyceryl trinitrate, which you'll see as a spray under the tongue for angina. Warn the patient about headache and postural hypotension, and make sure they sit down first.",
+      "terms": ["pharmacology", "metoprolol", "myocardial", "apical", "anticoagulants", "warfarin", "INR", "atrial", "fibrillation", "enoxaparin", "subcutaneously", "digoxin", "therapeutic", "toxicity", "bradycardia", "hypokalaemic", "glyceryl", "trinitrate", "angina", "postural", "hypotension"],
+      "slide_terms": ["beta blockers", "metoprolol", "myocardial oxygen demand", "apical pulse", "anticoagulants", "warfarin", "INR", "atrial fibrillation", "enoxaparin", "subcutaneous", "digoxin", "therapeutic index", "digoxin toxicity", "bradycardia", "hypokalaemia", "glyceryl trinitrate", "angina", "postural hypotension", "amiodarone", "heparin", "apixaban", "ACE inhibitors"]
+    },
+    {
+      "id": "L3_fluids_electrolytes",
+      "voice": "Moira",
+      "text": "So today is fluids and electrolytes, and I know everyone finds this a bit dry, but stay with me. Potassium is the one that will actually hurt your patients. Normal serum potassium is roughly three point five to five. When a patient is on furosemide, which is a loop diuretic, they lose potassium in the urine, so you watch for hypokalaemia. Muscle weakness, cramps, and changes on the ECG like flattened T waves. On the other side you have hyperkalaemia, which is common in acute kidney injury, and that can cause life threatening arrhythmias. Now sodium. Hyponatraemia often shows up as confusion in older patients, and if you correct it too quickly you risk osmotic demyelination. When we talk about fluid balance, you need an accurate input and output chart, and daily weights at the same time each morning. Remember that one kilogram of weight gain is about one litre of retained fluid. And look for peripheral oedema around the ankles and the sacrum.",
+      "terms": ["electrolytes", "potassium", "serum", "furosemide", "diuretic", "hypokalaemia", "ECG", "hyperkalaemia", "kidney", "arrhythmias", "sodium", "hyponatraemia", "osmotic", "demyelination", "peripheral", "oedema", "sacrum"],
+      "slide_terms": ["fluids and electrolytes", "serum potassium", "furosemide", "loop diuretic", "hypokalaemia", "hyperkalaemia", "ECG", "acute kidney injury", "arrhythmias", "hyponatraemia", "osmotic demyelination", "fluid balance chart", "daily weights", "peripheral oedema", "sacrum", "spironolactone", "magnesium", "dehydration", "IV cannula"]
+    },
+    {
+      "id": "L4_diabetes",
+      "voice": "Rishi (English (India))",
+      "text": "Good morning everyone. Today we will cover diabetes management on the ward. First, the difference between type one and type two. In type one diabetes the pancreas produces little or no insulin, so these patients always need insulin, even when they are fasting. If you withhold it, they can develop diabetic ketoacidosis. In type two diabetes there is insulin resistance, and many patients are on metformin. Now, hypoglycaemia. If the blood glucose is below four, the patient may be sweaty, shaky and confused. You give fifteen grams of fast acting carbohydrate, then you recheck the blood glucose level after fifteen minutes. If the patient is unconscious, you do not give anything by mouth. You give glucagon intramuscularly and call for help. For long term control we look at the HbA1c, which reflects the average glucose over about three months. And please, always check the feet. Peripheral neuropathy means patients often cannot feel an ulcer developing.",
+      "terms": ["diabetes", "pancreas", "insulin", "ketoacidosis", "metformin", "hypoglycaemia", "glucose", "carbohydrate", "glucagon", "intramuscularly", "HbA1c", "neuropathy", "ulcer"],
+      "slide_terms": ["type 1 diabetes", "type 2 diabetes", "pancreas", "insulin", "diabetic ketoacidosis", "insulin resistance", "metformin", "hypoglycaemia", "blood glucose level", "fast acting carbohydrate", "glucagon", "intramuscular", "HbA1c", "peripheral neuropathy", "diabetic foot ulcer", "basal bolus", "sliding scale", "gliclazide", "hyperosmolar state"]
+    },
+    {
+      "id": "L5_wounds",
+      "voice": "Samantha (English (US))",
+      "text": "Alright, wound care. Let's begin with pressure injuries, because they're largely preventable and they're a big deal for hospitals. We assess risk on admission with the Waterlow score, and then we reposition patients regularly, especially over bony prominences like the heels, the sacrum and the greater trochanter. Pressure injuries are staged from one to four. A stage one injury is intact skin with non blanchable erythema. By stage four you can see bone, tendon or muscle. Then there's the unstageable injury, where the base is covered by slough or eschar, so you can't see how deep it goes. When we clean a wound we use an aseptic technique. Debridement removes dead tissue so that healthy granulation tissue can form. Keep an eye out for signs of infection, so increased exudate, a bad odour, redness spreading into the surrounding skin, and of course fever. If you see cellulitis tracking up the leg, report it straight away.",
+      "terms": ["pressure", "injuries", "Waterlow", "prominences", "sacrum", "trochanter", "blanchable", "erythema", "tendon", "unstageable", "slough", "eschar", "aseptic", "debridement", "granulation", "exudate", "cellulitis"],
+      "slide_terms": ["pressure injuries", "Waterlow score", "Braden scale", "repositioning", "bony prominences", "greater trochanter", "non-blanchable erythema", "unstageable", "slough", "eschar", "aseptic technique", "debridement", "granulation tissue", "exudate", "cellulitis", "moisture lesion", "hydrocolloid dressing", "negative pressure wound therapy"]
+    },
+    {
+      "id": "L6_respiratory",
+      "voice": "Karen",
+      "text": "So this one is respiratory. Chronic obstructive pulmonary disease, or COPD, is really common in the patients you'll look after. These patients often have a lower target oxygen saturation, usually eighty eight to ninety two percent, because some of them retain carbon dioxide. Too much oxygen can actually make them drowsy. For an exacerbation you'll see salbutamol, which is a short acting bronchodilator, often given through a spacer or a nebuliser, and ipratropium alongside it. Then there's prednisolone for the inflammation. When you listen to the chest, you might hear wheeze, crackles, or reduced air entry at the bases. Teach your patients pursed lip breathing, and check their inhaler technique, because honestly most people get it wrong. And if a patient is breathless, sit them upright. If you see accessory muscle use, cyanosis around the lips, or a sudden drop in saturation, that's an escalation, not something to document and walk away from.",
+      "terms": ["respiratory", "obstructive", "pulmonary", "COPD", "saturation", "carbon", "dioxide", "exacerbation", "salbutamol", "bronchodilator", "spacer", "nebuliser", "ipratropium", "prednisolone", "inflammation", "wheeze", "crackles", "inhaler", "accessory", "cyanosis"],
+      "slide_terms": ["chronic obstructive pulmonary disease", "COPD", "target oxygen saturation", "carbon dioxide retention", "hypercapnia", "exacerbation", "salbutamol", "bronchodilator", "spacer", "nebuliser", "ipratropium", "prednisolone", "wheeze", "crackles", "air entry", "pursed lip breathing", "inhaler technique", "accessory muscle use", "cyanosis", "spirometry", "tiotropium"]
+    },
+    {
+      "id": "L7_mental_health",
+      "voice": "Tessa",
+      "text": "Okay, today we're talking about confusion in older adults, and specifically the difference between delirium and dementia. Delirium comes on acutely, over hours to days, and it fluctuates. One minute the patient is fine and the next they're pulling at their cannula. Dementia, on the other hand, is a slow and progressive decline over months to years. The tricky part is that a patient with dementia is at much higher risk of developing delirium on top of it. Common causes of delirium include infection, especially a urinary tract infection, dehydration, constipation, pain, and medications like opioids or anticholinergics. We screen for it using the four AT, which is quick to do at the bedside. Management is mostly about finding and treating the cause. Antipsychotics such as haloperidol are only for severe agitation when the patient is at risk of harm. Simple things help a lot. Keep their glasses and hearing aids on, keep a clock in view, and involve the family.",
+      "terms": ["delirium", "dementia", "acutely", "fluctuates", "cannula", "progressive", "urinary", "dehydration", "constipation", "opioids", "anticholinergics", "antipsychotics", "haloperidol", "agitation"],
+      "slide_terms": ["delirium", "dementia", "acute onset", "fluctuating", "cannula", "progressive decline", "urinary tract infection", "dehydration", "constipation", "opioids", "anticholinergics", "4AT", "CAM", "antipsychotics", "haloperidol", "agitation", "hypoactive delirium", "polypharmacy", "Alzheimer's disease"]
+    },
+    {
+      "id": "L8_infection_control",
+      "voice": "Karen",
+      "text": "Last topic for today is infection prevention and control. Hand hygiene is still the most effective thing you can do, and you'll be audited on the five moments. Before touching a patient, before a procedure, after a procedure or body fluid exposure risk, after touching a patient, and after touching the patient's surroundings. Use alcohol based hand rub unless your hands are visibly soiled, or the patient has Clostridioides difficile, because the spores aren't killed by alcohol. Then you wash with soap and water. For transmission based precautions, contact precautions are used for organisms like MRSA and VRE. Droplet precautions are for things like influenza, so you wear a surgical mask. Airborne precautions, for tuberculosis or measles, need a fitted P2 respirator and a negative pressure room. And with sepsis, early recognition saves lives. Take blood cultures before antibiotics if you can, but don't delay the antibiotics to get them.",
+      "terms": ["infection", "hygiene", "procedure", "alcohol", "soiled", "Clostridioides", "difficile", "spores", "transmission", "precautions", "organisms", "MRSA", "VRE", "droplet", "influenza", "airborne", "tuberculosis", "measles", "respirator", "sepsis", "cultures", "antibiotics"],
+      "slide_terms": ["infection prevention and control", "hand hygiene", "five moments", "alcohol based hand rub", "Clostridioides difficile", "spores", "transmission based precautions", "contact precautions", "MRSA", "VRE", "droplet precautions", "influenza", "airborne precautions", "tuberculosis", "measles", "P2 respirator", "negative pressure room", "sepsis", "blood cultures", "antibiotics", "aseptic non-touch technique", "PPE"]
+    }
+  ],
+  "babble": [
+    "Did you end up going to that cafe near the library? I heard the coffee is actually pretty good there.",
+    "I still haven't finished the reading for this week, I'm going to have to do it on the bus tonight.",
+    "Are you working this weekend? I picked up a shift on Saturday but I really need the money.",
+    "My flatmate left the dishes again, I honestly don't know what to do about it anymore.",
+    "Wait, is the assignment due on Friday or next Monday? I thought it was Monday.",
+    "We should study together before the exam, maybe at the library on Thursday afternoon.",
+    "The parking here is a nightmare, I was driving around for twenty minutes this morning.",
+    "Have you seen the new season of that show? I watched three episodes last night instead of sleeping."
+  ],
+  "babble_voices": ["Daniel (English (UK))", "Samantha (English (US))", "Moira", "Tessa", "Karen", "Rishi (English (India))"]
+}

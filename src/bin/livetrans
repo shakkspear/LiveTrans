@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
+PYTHON="${LIVETRANS_PYTHON:-$ROOT/.venv/bin/python}"
+exec "$PYTHON" -B "$ROOT/livetrans.py" "$@"

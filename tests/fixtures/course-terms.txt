@@ -1,0 +1,17 @@
+# Replay fixture. English-only anchors match the v0.4.5 follow-up.
+PICO
+UNI
+IELTS
+wound dressing
+unit coordinator
+registered nurse
+aged care facility
+diabetic foot ulcer
+chronic wound
+clinical expertise
+search strategy
+evidence-based practice | ko-KR=근거기반실무 | zh-Hans=循证实践
+evidence | ko-KR=근거
+truncated term | ko-KR=절단 검색어
+breakout rooms | ko-KR=소회의실
+resident | ko-KR=입소자 | zh-Hans=入住者

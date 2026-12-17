@@ -1,0 +1,28 @@
+{
+  "original": [
+    {"id": "sf_pro", "name": "SF Pro", "css": "system-ui, -apple-system, sans-serif", "family": "SF Pro", "postscript": ".SFNS-Regular", "default": true},
+    {"id": "helvetica", "name": "Helvetica", "css": "Helvetica, sans-serif", "family": "Helvetica", "postscript": "Helvetica", "default": false},
+    {"id": "arial", "name": "Arial", "css": "Arial, sans-serif", "family": "Arial", "postscript": "ArialMT", "default": false},
+    {"id": "times_new_roman", "name": "Times New Roman", "css": "'Times New Roman', serif", "family": "Times New Roman", "postscript": "TimesNewRomanPSMT", "default": false},
+    {"id": "georgia", "name": "Georgia", "css": "Georgia, serif", "family": "Georgia", "postscript": "Georgia", "default": false},
+    {"id": "palatino", "name": "Palatino", "css": "Palatino, serif", "family": "Palatino", "postscript": "Palatino-Roman", "default": false}
+  ],
+  "translation": [
+    {"id": "pingfang_sc", "name": "PingFang SC", "names": {"zh-Hans": "苹方-简", "zh-Hant-TW": "蘋方-簡", "zh-Hant-HK": "蘋方-簡"}, "css": "'PingFang SC', system-ui, sans-serif", "family": "PingFang SC", "postscript": "PingFangSC-Regular", "default": true},
+    {"id": "pingfang_hk", "name": "PingFang HK", "names": {"zh-Hans": "苹方-港", "zh-Hant-TW": "蘋方-港", "zh-Hant-HK": "蘋方-港"}, "css": "'PingFang HK', 'PingFang SC', system-ui, sans-serif", "family": "PingFang HK", "postscript": "PingFangHK-Regular", "default": false},
+    {"id": "songti_sc", "name": "Songti SC", "names": {"zh-Hans": "宋体-简", "zh-Hant-TW": "宋體-簡", "zh-Hant-HK": "宋體-簡"}, "css": "'Songti SC', serif", "family": "Songti SC", "postscript": "STSongti-SC-Regular", "downloadable": true, "default": false},
+    {"id": "hiragino_sans_gb", "name": "Hiragino Sans GB", "names": {"zh-Hans": "冬青黑体", "zh-Hant-TW": "冬青黑體", "zh-Hant-HK": "冬青黑體"}, "css": "'Hiragino Sans GB', system-ui, sans-serif", "family": "Hiragino Sans GB", "postscript": "HiraginoSansGB-W3", "default": false}
+  ],
+  "translation_ko": [
+    {"id": "apple_sd_gothic_neo", "name": "Apple SD Gothic Neo", "names": {"ko": "Apple SD 산돌고딕 Neo"}, "css": "'Apple SD Gothic Neo', 'AppleGothic', system-ui, sans-serif", "family": "Apple SD Gothic Neo", "postscript": "AppleSDGothicNeo-Regular", "default": true},
+    {"id": "apple_myungjo", "name": "AppleMyungjo", "names": {"ko": "Apple 명조"}, "css": "'AppleMyungjo', 'Apple SD Gothic Neo', 'AppleGothic', system-ui, sans-serif", "family": "AppleMyungjo", "postscript": "AppleMyungjo", "default": false},
+    {"id": "nanum_gothic", "name": "Nanum Gothic", "names": {"ko": "나눔고딕"}, "css": "'NanumGothic', 'Apple SD Gothic Neo', 'AppleGothic', system-ui, sans-serif", "family": "NanumGothic", "postscript": "NanumGothic", "default": false, "downloadable": true},
+    {"id": "nanum_myeongjo", "name": "Nanum Myeongjo", "names": {"ko": "나눔명조"}, "css": "'NanumMyeongjo', 'Apple SD Gothic Neo', 'AppleGothic', system-ui, sans-serif", "family": "NanumMyeongjo", "postscript": "NanumMyeongjo", "default": false, "downloadable": true}
+  ],
+  "spacing": {
+    "original_line_height": {"default": 1.35, "min": 1, "max": 2, "step": 0.05},
+    "translation_line_height": {"default": 1.5, "min": 1, "max": 2, "step": 0.05},
+    "translation_gap": {"default": 6, "min": 0, "max": 24, "step": 1},
+    "sentence_gap": {"default": 24, "min": 8, "max": 60, "step": 2}
+  }
+}

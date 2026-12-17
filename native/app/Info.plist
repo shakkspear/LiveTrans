@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>local.livetrans.launcher</string>
+  <key>CFBundleName</key><string>LiveTrans</string>
+  <key>CFBundleDisplayName</key><string>LiveTrans</string>
+  <key>CFBundleExecutable</key><string>LiveTrans</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.4.9</string>
+  <key>CFBundleVersion</key><string>49</string>
+  <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+  <key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>zh_TW</string><string>zh_HK</string><string>en</string><string>fr</string><string>es</string></array>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSMultipleInstancesProhibited</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+  <key>NSHumanReadableCopyright</key><string>© 2026 Zephyr Chen</string>
+  <key>NSAudioCaptureUsageDescription</key><string>LiveTrans captures playback audio to create lecture captions. No screen images are recorded.</string>
+  <key>NSMicrophoneUsageDescription</key><string>LiveTrans uses the microphone to listen to the English in your class and create live captions.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>LiveTrans uses speech recognition to turn the English in your class into text.</string>
+</dict></plist>
