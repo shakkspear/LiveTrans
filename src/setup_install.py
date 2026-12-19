@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
@@ -269,9 +270,10 @@ def running_processes(root, app):
     return found
 
 
-def archive_path():
+def archive_path(root):
     from session import load_config
-    return Path(load_config().get("archive_dir", Path.home() / "Documents/实时翻译记录")).expanduser()
+    config = load_config(os.environ.get("LIVETRANS_CONFIG") or root / "config.json")
+    return Path(config.get("archive_dir", Path.home() / "Documents/实时翻译记录")).expanduser()
 
 
 def clean_after_install(root):
@@ -287,10 +289,31 @@ def clean_after_install(root):
     result = subprocess.run([str(root / "bin/livetrans"), "--version"], text=True, capture_output=True, check=True)
     if result.stdout.strip().split()[-1:] != [VERSION] or not os.access(root / "assist-runtime", os.X_OK):
         raise RuntimeError(tr("operation_failed"))
-    archive = archive_path()
+    archive = archive_path(root)
     clean_install_cache(root, archive)
     if not metadata["test"] and not running_processes(root, app):
         clean_bundle_data(Path.home() / "Library", archive)
+
+
+def check_uninstall_tree(folder, archive):
+    """Refuse to remove current or former class data, including --archive-dir records."""
+    if folder.is_symlink():
+        raise RuntimeError(tr('security_stop'))
+    if not folder.is_dir():
+        return
+    if archive.is_relative_to(folder.resolve()) and archive.is_dir():
+        raise RuntimeError(tr('uninstall_archive', path=archive))
+    # Changing the configured folder leaves earlier records in place. Walk only
+    # the actual removal tree, never following directory links out of it.
+    record = re.compile(r'\d{4}-\d{2}-\d{2}_\d{4}_.*\.(?:md(?:\.pre-v020)?|jsonl|wav|srt)')
+
+    def unreadable(error):
+        raise RuntimeError(tr('unsafe_path', path=error.filename)) from error
+
+    for parent, _, files in os.walk(folder, onerror=unreadable):
+        glossary = Path(parent).name == '术语表'
+        if any(record.fullmatch(name) or (glossary and name.endswith('.txt')) for name in files):
+            raise RuntimeError(tr('uninstall_archive', path=parent))
 
 
 def uninstall(root, args):
@@ -307,6 +330,12 @@ def uninstall(root, args):
         raise RuntimeError(tr('test_guard'))
     if running_processes(root, app):
         raise RuntimeError(tr('uninstall_running'))
+    archive = archive_path(root).resolve()
+    check_uninstall_tree(root, archive)
+    check_uninstall_tree(app, archive)
+    old = legacy_app(app)
+    if old is not None and old.is_dir() and not old.is_symlink() and app_owned(old, root):
+        check_uninstall_tree(old, archive)
     print(tr('uninstall_plan',path=root,app=app))
     if not ask(tr('uninstall_ask'), yes, True):
         print(tr('cancelled')); return
@@ -315,6 +344,10 @@ def uninstall(root, args):
     remove_model = '--delete-model' in args or ask(tr('model_delete_ask'), yes, False)
     if data['test'] and remove_model:
         raise RuntimeError(tr('test_guard'))
+    # Check every optional deletion before touching the keychain or the first model.
+    models = [Path(data['model_cache']) / repo_dir(name) for name in KNOWN_MODELS] if remove_model else []
+    for model in models:
+        check_uninstall_tree(model, archive)
     if remove_key:
         result = subprocess.run(['/usr/bin/security', 'delete-generic-password', '-s', data['service'], '-a', data['account']], capture_output=True, text=True)
         if result.returncode not in (0, 44):
@@ -324,10 +357,7 @@ def uninstall(root, args):
         print(tr('key_kept'))
     if remove_model:
         # Both architectures' models: a Time Machine restore can move an install between Apple silicon and Intel.
-        for name in KNOWN_MODELS:
-            model = Path(data['model_cache'])/repo_dir(name)
-            if model.is_symlink():
-                raise RuntimeError(tr('security_stop'))
+        for model in models:
             if model.is_dir():
                 shutil.rmtree(model)
         print(tr('model_deleted'))
@@ -336,11 +366,10 @@ def uninstall(root, args):
         link.unlink()
     if app.exists():
         shutil.rmtree(app)
-    old = legacy_app(app)
     if old is not None and old.is_dir() and not old.is_symlink() and app_owned(old, root):
         shutil.rmtree(old)
     if not data["test"]:
-        clean_bundle_data(Path.home() / "Library", archive_path(), uninstall=True)
+        clean_bundle_data(Path.home() / "Library", archive, uninstall=True)
     shutil.rmtree(root)
     print(tr('uninstalled'))
 
@@ -356,5 +385,9 @@ if __name__ == '__main__':
     elif action == 'desktop': desktop(root)
     elif action == 'dock': migrate_dock(root)
     elif action == 'permissions': permissions(root)
-    elif action == 'uninstall': uninstall(root, sys.argv[3:])
+    elif action == 'uninstall':
+        try:
+            uninstall(root, sys.argv[3:])
+        except RuntimeError as error:
+            raise SystemExit(str(error)) from None
     else: raise RuntimeError(tr('unknown_action'))

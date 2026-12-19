@@ -12,5 +12,6 @@ fi
 if [ ! -f "$INSTALL/.livetrans-install.json" ] || [ ! -x "$INSTALL/.venv/bin/python" ]; then
     ui install_not_found path "$INSTALL"; exit 1
 fi
-"$INSTALL/.venv/bin/python" -B "$INSTALL/setup_install.py" uninstall "$INSTALL" "$@"
+# Use this package's archive safeguards even when removing an older installation.
+"$INSTALL/.venv/bin/python" -B "$PACKAGE/src/setup_install.py" uninstall "$INSTALL" "$@"
 if [ "${1:-}" != --yes ] && [ -t 0 ]; then read -r -p "$(ui press_enter)" _; fi
