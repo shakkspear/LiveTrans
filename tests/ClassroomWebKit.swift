@@ -83,8 +83,12 @@ import WebKit
                       return result;
                     };return true;
                     """)
+                _ = await owner.js("handle({type:'share',url:'https://fixture.invalid/'}); return 1")
+                check("shareVisible", await wait("!$('share').hidden && !!shareUrl"))
                 owner.callClass("end")
                 check("ended", await wait("window.receivedEndReply && currentState.ended && !$('ended-actions').hidden"))
+                _ = await owner.js("handle({type:'share',url:'https://late.invalid/'}); return 1")
+                check("shareClosed", await wait("$('share').hidden && !shareUrl && !$('shareurl').hasAttribute('href')"))
                 _ = await owner.js("window.beforeReload=true; return 1")
                 owner.web.reload()
                 check("endedReload", await wait("!window.beforeReload && currentState.ended && " + native))

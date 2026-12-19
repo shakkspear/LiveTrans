@@ -247,6 +247,10 @@ function renderState(s,sync=true){
   currentState=s;
   if(localHost&&s.web_font&&s.web_font!==size)setSize(s.web_font);
   document.body.classList.toggle('ended',!!s.ended);
+  if(s.ending||s.ended){
+    shareUrl='';$('share').hidden=true;
+    $('shareurl').removeAttribute('href');$('shareurl').textContent='';
+  }
   $('course-title').textContent=s.title||'';$('course-title').title=s.title||'';
   $('class-source').textContent=!s.ended&&s.audio_source?t('audio_'+s.audio_source):'';
   $('active-actions').hidden=!localHost||!!s.ended;$('target').hidden=!localHost||!!s.ended;
@@ -303,7 +307,7 @@ function handle(m){
   }else if(['translation','zh'].includes(m.type))addTranslation(m);
   else if(m.type==='discard'){
     flip(()=>{lines.get(m.id)?.remove();lines.delete(m.id);mark()});
-  }else if(m.type==='share'&&localHost){
+  }else if(m.type==='share'&&liveControls()){
     shareUrl=m.url;const a=$('shareurl');a.href=a.textContent=shareUrl;$('share').hidden=false;syncNative();
   }else if(m.type==='end'){
     plain($('live'),'');$('empty')?.remove();receipt=m;renderReceipt();toBottom();
