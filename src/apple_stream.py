@@ -5,9 +5,11 @@ from collections import deque
 from difflib import SequenceMatcher
 import json
 import math
+import os
 from pathlib import Path
 import queue
 import re
+import select
 import shutil
 import subprocess
 import sys
@@ -290,6 +292,8 @@ class ApplePipeline:
         archive.display = self.display
         self.ring = AudioRing(api.RATE)
         self.process = None
+        self.input_closed = threading.Event()
+        self.shutdown_lock = threading.Lock()
         self.finals = queue.Queue()
         self.started = 0.0
         self.first_partial = False
@@ -306,12 +310,24 @@ class ApplePipeline:
     def metric(self, kind, **values):
         self.api.diag("STREAM " + json.dumps(dict(event=kind, wall=round(time.perf_counter() - self.started, 4), **values), ensure_ascii=False))
 
+    def stop_helper(self):
+        # Either the reader or the audio writer can observe a helper failure first.
+        with self.shutdown_lock:
+            if self.process is None or self.process.poll() is not None:
+                return
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait(timeout=2)
+
     def worker(self, ready):
         api = self.api
         reader = stderr = None
         try:
             asr = api.WhisperASR()
-            helper = Path(__import__("os").environ.get("LIVETRANS_APPLE_HELPER", str(Path(__file__).parent / "apple_asr/apple-asr")))
+            helper = Path(os.environ.get("LIVETRANS_APPLE_HELPER", str(Path(__file__).parent / "apple_asr/apple-asr")))
             # Apple SpeechAnalyzer locale follows the lecture language (ja-JP assets are installed by the installer).
             locale = ["--locale", "ja-JP"] if api.SOURCE == "ja" else []
             if self.terms:
@@ -378,6 +394,10 @@ class ApplePipeline:
                 finally:
                     if not initialized:
                         handshake.put(False)
+                    elif not self.input_closed.is_set() and not self.args.stop.is_set():
+                        # No further writes may arrive while paused to expose a broken pipe.
+                        self.errors.append("Apple 识别进程在音频输入结束前意外停止")
+                        self.args.stop.set()
                     self.finals.put(api.STOP)
 
             stderr = threading.Thread(target=read_errors, name="apple-diagnostics")
@@ -399,9 +419,7 @@ class ApplePipeline:
         finally:
             ready.set()
             if self.process:
-                if self.process.poll() is None:
-                    self.process.terminate()
-                self.process.wait()
+                self.stop_helper()
                 if reader:
                     reader.join()
                 if stderr:
@@ -441,6 +459,8 @@ class ApplePipeline:
                 if block is api.RESET:
                     continue
                 if first_block:
+                    # A stuck reader can fill the pipe before we reach the end-of-input wait.
+                    os.set_blocking(self.process.stdin.fileno(), False)
                     self.metric("first_audio", duration=len(block) / api.RATE)
                     first_block = False
                 if wav:
@@ -454,27 +474,30 @@ class ApplePipeline:
                 remaining = memoryview(pcm)
                 while remaining:
                     count = self.process.stdin.write(remaining)
+                    if count is None:
+                        _, writable, _ = select.select([], [self.process.stdin], [], 8 if api.QUIT_REQUESTED else 30)
+                        if not writable:
+                            raise TimeoutError("Apple PCM pipe stalled")
+                        continue
                     if not count:
                         raise BrokenPipeError("Apple PCM pipe closed")
                     remaining = remaining[count:]
             self.metric("input_end", audio_end=self.ring.position / api.RATE)
+            self.input_closed.set()
             self.process.stdin.close()
             try:
                 # On App quit the last partial is less important than finishing the save quickly.
                 limit = 8 if api.QUIT_REQUESTED else 30
                 code = self.process.wait(timeout=limit)
             except subprocess.TimeoutExpired:
-                self.process.terminate()
-                self.process.wait()
                 raise RuntimeError(f"Apple 结束输入后 {limit} 秒未完成") from None
             if code:
                 raise RuntimeError(f"Apple helper exited {code}")
         except Exception as exc:
             self.errors.append(f"Apple 音频输入失败：{type(exc).__name__}: {exc}")
-            api.diag(self.errors[-1])
             self.args.stop.set()
-            if self.process and self.process.poll() is None:
-                self.process.terminate()
+            self.stop_helper()
+            api.diag(self.errors[-1])
         finally:
             if wav:
                 wav.close()
