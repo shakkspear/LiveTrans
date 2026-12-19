@@ -63,6 +63,7 @@ ui() {
     zh-Hans:copy) text='复制';;
     zh-Hans:reconnecting) text='连接中断，重试中…';;
     zh-Hans:disconnected) text='已断开，等待服务';;
+    zh-Hans:share_link_unavailable) text='分享链接不可用，刷新页面可重试。';;
     zh-Hans:waiting) text='等待字幕…';;
     zh-Hans:local_only) text='仅本机可以控制课堂';;
     zh-Hans:operation_failed) text='操作失败，请查看日志';;
@@ -630,6 +631,7 @@ ui() {
     zh-Hant-TW:copy) text='複製';;
     zh-Hant-TW:reconnecting) text='連線中斷，正在重試…';;
     zh-Hant-TW:disconnected) text='已斷線，等候服務';;
+    zh-Hant-TW:share_link_unavailable) text='分享連結無法使用，請重新整理頁面再試。';;
     zh-Hant-TW:waiting) text='等待字幕…';;
     zh-Hant-TW:local_only) text='只有本機可以控制課堂';;
     zh-Hant-TW:operation_failed) text='操作失敗，請查看記錄檔';;
@@ -1197,6 +1199,7 @@ ui() {
     zh-Hant-HK:copy) text='複製';;
     zh-Hant-HK:reconnecting) text='連線中斷，正在重試…';;
     zh-Hant-HK:disconnected) text='已中斷連線，等候服務';;
+    zh-Hant-HK:share_link_unavailable) text='分享連結無法使用，請重新載入頁面再試。';;
     zh-Hant-HK:waiting) text='等候字幕…';;
     zh-Hant-HK:local_only) text='只有本機可以控制課堂';;
     zh-Hant-HK:operation_failed) text='操作失敗，請查看記錄檔';;
@@ -1764,6 +1767,7 @@ ui() {
     en:copy) text=Copy;;
     en:reconnecting) text='Disconnected; reconnecting…';;
     en:disconnected) text='Disconnected; waiting for the service';;
+    en:share_link_unavailable) text='This sharing link is unavailable. Reload to try again.';;
     en:waiting) text='Waiting for captions…';;
     en:local_only) text='Only the host Mac can control this class';;
     en:operation_failed) text='Operation failed; check the log';;
@@ -2331,6 +2335,7 @@ Course materials: (Drop the files here or enter their paths.)
     fr:copy) text=Copier;;
     fr:reconnecting) text='Connexion perdue ; nouvelle tentative…';;
     fr:disconnected) text='Déconnecté ; en attente du service';;
+    fr:share_link_unavailable) text='Ce lien de partage est indisponible. Rechargez la page pour réessayer.';;
     fr:waiting) text='En attente des sous-titres…';;
     fr:local_only) text='Seul le Mac hôte peut contrôler ce cours';;
     fr:operation_failed) text='Échec de l’opération ; consultez le journal';;
@@ -2898,6 +2903,7 @@ Supports de cours : (dépose les fichiers ici ou indique leur chemin).
     es:copy) text=Copiar;;
     es:reconnecting) text='Conexión perdida; reintentando…';;
     es:disconnected) text='Desconectado; esperando el servicio';;
+    es:share_link_unavailable) text='Este enlace no está disponible. Recarga la página para volver a intentarlo.';;
     es:waiting) text='Esperando subtítulos…';;
     es:local_only) text='Solo el Mac anfitrión puede controlar esta clase';;
     es:operation_failed) text='La operación falló; consulte el registro';;
@@ -3465,6 +3471,7 @@ Materiales del curso: (arrastra los archivos aquí o indica sus rutas).
     ko:copy) text='복사';;
     ko:reconnecting) text='연결이 끊겼습니다. 다시 연결하는 중…';;
     ko:disconnected) text='연결이 끊겼습니다. 서비스에 연결되기를 기다리는 중입니다.';;
+    ko:share_link_unavailable) text='공유 링크를 사용할 수 없습니다. 페이지를 새로고침하여 다시 시도하세요.';;
     ko:waiting) text='자막을 기다리는 중…';;
     ko:local_only) text='이 강의는 호스트 Mac에서만 제어할 수 있습니다.';;
     ko:operation_failed) text='작업을 완료하지 못했습니다. 로그를 확인하세요.';;
