@@ -1609,13 +1609,13 @@ def main(argv=None) -> int:
     def close_tunnel():
         with tunnel_lock:
             tunnel["closed"] = True
-            proc = tunnel["proc"]
-        if proc is not None and proc.poll() is None:
-            proc.terminate()
+            proc, tunnel["proc"] = tunnel["proc"], None
+        if proc is not None:
+            from webview import stop_tunnel
             try:
-                proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                proc.kill()
+                stop_tunnel(proc)
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                diag(f"分享隧道关闭失败：{type(exc).__name__}")
     owns_web = False
     DIAG_PATH = archive.path.with_suffix(".log")
     if not args.input_file and not args.no_web:
@@ -1654,11 +1654,15 @@ def main(argv=None) -> int:
                         diag(f"分享隧道启动失败：{type(exc).__name__}: {exc}")
                     if share_url and not args.stop.is_set():
                         WEB.push({"type": "share", "url": share_url})
+                        if WEB.share_url != share_url:
+                            return  # The class ended while the tunnel was starting up.
                         subprocess.run(["pbcopy"], input=share_url.encode(), check=False)
                         diag(f"朋友观看地址（已复制到剪贴板）：{share_url}")
                         log(f"\033[90m朋友观看地址（已复制）：{share_url}\033[0m")
-                    elif not args.stop.is_set():
-                        diag("分享隧道没开起来，见 .tunnel.log")
+                    else:
+                        close_tunnel()
+                        if not args.stop.is_set():
+                            diag("分享隧道没开起来，见 .tunnel.log")
                 threading.Thread(target=open_share, name="share-tunnel", daemon=True).start()
         except Exception as exc:
             diag(f"网页提词器启动失败：{exc}")
@@ -1722,6 +1726,7 @@ def main(argv=None) -> int:
         errors.append(f"输入失败：{type(exc).__name__}: {exc}")
         diag(errors[-1])
     finally:
+        args.stop.set()
         if WEB is not None:
             WEB.stop_overlay()
         if args.stop.signaled:
@@ -1729,9 +1734,12 @@ def main(argv=None) -> int:
             diag("已停止接收新音频，处理剩余队列")
         if segmenter:
             raw.put(STOP)
-            segmenter.join()
         elif worker.is_alive():
             segments.put(STOP)
+        # The local classroom stays open for summaries. The public link ends with capture.
+        close_tunnel()
+        if segmenter:
+            segmenter.join()
         while worker.is_alive():
             worker.join(0.2)
         if recovery is not None and recovery.is_alive():
@@ -1768,7 +1776,6 @@ def main(argv=None) -> int:
             except KeyboardInterrupt:
                 pass
     finally:
-        close_tunnel()
         if WEB is not None and owns_web:
             WEB.server.shutdown()
             WEB.server.server_close()

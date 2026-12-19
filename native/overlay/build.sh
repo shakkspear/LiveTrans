@@ -10,13 +10,14 @@ stage="$PWD/.build/NativeSubtitleBundle"
 incoming="${app}.incoming-$$"
 mkdir -p "$stage/Contents/MacOS" "$stage/Contents/Resources" "$(dirname "$app")"
 echo "Compiling LiveTransOverlay ($arch, macOS 14.0)…"
-glass_flags=()
+# macOS Bash 3.2 treats an empty array as unset under set -u on older SDKs.
+flags=(-O)
 glass_header="${SDKROOT:-$(xcrun --show-sdk-path)}/System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h"
 if [[ -f "$glass_header" ]]; then
-  glass_flags+=(-D LT_HAS_GLASS)
-  if grep -q 'effectIsInteractive' "$glass_header"; then glass_flags+=(-D LT_GLASS_INTERACTIVE); fi
+  flags+=(-D LT_HAS_GLASS)
+  if grep -q 'effectIsInteractive' "$glass_header"; then flags+=(-D LT_GLASS_INTERACTIVE); fi
 fi
-xcrun swiftc "${glass_flags[@]}" -O -target "$arch-apple-macos14.0" \
+xcrun swiftc "${flags[@]}" -target "$arch-apple-macos14.0" \
   Overlay.swift CaptionMotion.swift Transport.swift Verification.swift "$shared/I18n.swift" "$shared/Theme.swift" "$shared/StudyPanels.swift" -o "$stage/Contents/MacOS/LiveTransOverlay" \
   -framework AppKit -framework Carbon -framework Foundation -framework QuartzCore
 cp "$shared/fonts.json" "$stage/Contents/Resources/fonts.json"

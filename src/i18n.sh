@@ -63,6 +63,7 @@ ui() {
     zh-Hans:copy) text='复制';;
     zh-Hans:reconnecting) text='连接中断，重试中…';;
     zh-Hans:disconnected) text='已断开，等待服务';;
+    zh-Hans:share_link_unavailable) text='分享链接不可用，刷新页面可重试。';;
     zh-Hans:waiting) text='等待字幕…';;
     zh-Hans:local_only) text='仅本机可以控制课堂';;
     zh-Hans:operation_failed) text='操作失败，请查看日志';;
@@ -329,6 +330,7 @@ ui() {
     zh-Hans:key_kept) text='钥匙串中的 API key 已保留。';;
     zh-Hans:key_invalid) text='这个 key 含有不支持的字符，未保存。装好后可以在 App → 设置里添加。';;
     zh-Hans:uninstall_running) text='「LiveTrans」还在运行。请先退出 App（悬浮字幕会一起关闭），再运行卸载。';;
+    zh-Hans:uninstall_archive) text='为保护 {path} 中的课堂记录，卸载已停止。请先将记录移到待删除目录之外，并在设置中更新存档目录。';;
     zh-Hans:lecture_language) text='授课语言';;
     zh-Hans:cli_source) text='授课语言：en（英语）或 ja（日语）';;
     zh-Hans:prepare_japanese) text='正在准备 Apple 日语语音资源，首次可能需要下载…';;
@@ -629,6 +631,7 @@ ui() {
     zh-Hant-TW:copy) text='複製';;
     zh-Hant-TW:reconnecting) text='連線中斷，正在重試…';;
     zh-Hant-TW:disconnected) text='已斷線，等候服務';;
+    zh-Hant-TW:share_link_unavailable) text='分享連結無法使用，請重新整理頁面再試。';;
     zh-Hant-TW:waiting) text='等待字幕…';;
     zh-Hant-TW:local_only) text='只有本機可以控制課堂';;
     zh-Hant-TW:operation_failed) text='操作失敗，請查看記錄檔';;
@@ -895,6 +898,7 @@ ui() {
     zh-Hant-TW:key_kept) text='鑰匙圈中的 API key 已保留。';;
     zh-Hant-TW:key_invalid) text='這把金鑰含有不支援的字元，未儲存。安裝完成後可到 App → 設定新增金鑰。';;
     zh-Hant-TW:uninstall_running) text='「LiveTrans」仍在執行。請先結束 App（浮動字幕會一併關閉），再執行解除安裝。';;
+    zh-Hant-TW:uninstall_archive) text='為保護 {path} 中的課堂紀錄，已停止解除安裝。請先將紀錄移到即將刪除的資料夾之外，並在設定中更新封存資料夾。';;
     zh-Hant-TW:lecture_language) text='授課語言';;
     zh-Hant-TW:cli_source) text='授課語言：en（英語）或 ja（日語）';;
     zh-Hant-TW:prepare_japanese) text='正在準備 Apple 日語語音資源，首次可能需要下載…';;
@@ -1195,6 +1199,7 @@ ui() {
     zh-Hant-HK:copy) text='複製';;
     zh-Hant-HK:reconnecting) text='連線中斷，正在重試…';;
     zh-Hant-HK:disconnected) text='已中斷連線，等候服務';;
+    zh-Hant-HK:share_link_unavailable) text='分享連結無法使用，請重新載入頁面再試。';;
     zh-Hant-HK:waiting) text='等候字幕…';;
     zh-Hant-HK:local_only) text='只有本機可以控制課堂';;
     zh-Hant-HK:operation_failed) text='操作失敗，請查看記錄檔';;
@@ -1461,6 +1466,7 @@ ui() {
     zh-Hant-HK:key_kept) text='鑰匙圈中的 API key 已保留。';;
     zh-Hant-HK:key_invalid) text='此密鑰含有不支援的字元，未有儲存。安裝完成後可到 App → 設定新增密鑰。';;
     zh-Hant-HK:uninstall_running) text='「LiveTrans」仍在運行。請先結束 App（浮動字幕會一併關閉），再執行解除安裝。';;
+    zh-Hant-HK:uninstall_archive) text='為保護 {path} 內的課堂記錄，已停止解除安裝。請先將記錄移至即將刪除的檔案夾以外，並在設定中更新存檔檔案夾。';;
     zh-Hant-HK:lecture_language) text='授課語言';;
     zh-Hant-HK:cli_source) text='授課語言：en（英語）或 ja（日語）';;
     zh-Hant-HK:prepare_japanese) text='正在準備 Apple 日語語音資源，首次可能需要下載…';;
@@ -1761,6 +1767,7 @@ ui() {
     en:copy) text=Copy;;
     en:reconnecting) text='Disconnected; reconnecting…';;
     en:disconnected) text='Disconnected; waiting for the service';;
+    en:share_link_unavailable) text='This sharing link is unavailable. Reload to try again.';;
     en:waiting) text='Waiting for captions…';;
     en:local_only) text='Only the host Mac can control this class';;
     en:operation_failed) text='Operation failed; check the log';;
@@ -2027,6 +2034,7 @@ In Flat mode, adjust Background opacity. In Glass panel mode, use Glass finish t
     en:key_kept) text='The API key was kept in Keychain.';;
     en:key_invalid) text='This key contains unsupported characters and wasn’t saved. You can add a key later in the app under Settings.';;
     en:uninstall_running) text='LiveTrans is still running. Quit the app first (this also closes the floating captions), then uninstall.';;
+    en:uninstall_archive) text='Uninstall stopped to protect class records in {path}. Move the records outside the folders being removed and update the archive folder in Settings.';;
     en:lecture_language) text='Lecture language';;
     en:cli_source) text='Lecture language: en (English) or ja (Japanese)';;
     en:prepare_japanese) text='Preparing Apple Japanese speech resources; a first download may be needed…';;
@@ -2327,6 +2335,7 @@ Course materials: (Drop the files here or enter their paths.)
     fr:copy) text=Copier;;
     fr:reconnecting) text='Connexion perdue ; nouvelle tentative…';;
     fr:disconnected) text='Déconnecté ; en attente du service';;
+    fr:share_link_unavailable) text='Ce lien de partage est indisponible. Rechargez la page pour réessayer.';;
     fr:waiting) text='En attente des sous-titres…';;
     fr:local_only) text='Seul le Mac hôte peut contrôler ce cours';;
     fr:operation_failed) text='Échec de l’opération ; consultez le journal';;
@@ -2593,6 +2602,7 @@ En mode Fond uni, réglez l’opacité du fond. En mode Verre, le curseur Finiti
     fr:key_kept) text='La clé API a été conservée dans le trousseau.';;
     fr:key_invalid) text='Cette clé contient des caractères non pris en charge et n’a pas été enregistrée. Vous pourrez ajouter une clé dans les réglages de l’app après l’installation.';;
     fr:uninstall_running) text='LiveTrans est encore ouvert. Quittez d’abord l’app (les sous-titres flottants se ferment aussi), puis désinstallez.';;
+    fr:uninstall_archive) text='La désinstallation a été interrompue pour protéger les notes de cours dans {path}. Déplacez-les hors des dossiers à supprimer, puis mettez à jour le dossier d’archives dans les réglages.';;
     fr:lecture_language) text='Langue du cours';;
     fr:cli_source) text='Langue du cours : en (anglais) ou ja (japonais)';;
     fr:prepare_japanese) text='Préparation de la voix Apple japonais ; téléchargement initial possible…';;
@@ -2893,6 +2903,7 @@ Supports de cours : (dépose les fichiers ici ou indique leur chemin).
     es:copy) text=Copiar;;
     es:reconnecting) text='Conexión perdida; reintentando…';;
     es:disconnected) text='Desconectado; esperando el servicio';;
+    es:share_link_unavailable) text='Este enlace no está disponible. Recarga la página para volver a intentarlo.';;
     es:waiting) text='Esperando subtítulos…';;
     es:local_only) text='Solo el Mac anfitrión puede controlar esta clase';;
     es:operation_failed) text='La operación falló; consulte el registro';;
@@ -3159,6 +3170,7 @@ En el modo Plano, ajusta la opacidad del fondo. En el modo Cristal, usa Acabado 
     es:key_kept) text='La clave API se ha conservado en el llavero.';;
     es:key_invalid) text='La clave contiene caracteres no admitidos y no se ha guardado. Puede añadir una clave en los ajustes de la app después de instalarla.';;
     es:uninstall_running) text='LiveTrans sigue abierto. Salga primero de la app (también se cierran los subtítulos flotantes) y después desinstálela.';;
+    es:uninstall_archive) text='Se ha detenido la desinstalación para proteger los apuntes de {path}. Muévelos fuera de las carpetas que se van a eliminar y actualiza la carpeta de archivo en Ajustes.';;
     es:lecture_language) text='Idioma de la clase';;
     es:cli_source) text='Idioma de la clase: en (inglés) o ja (japonés)';;
     es:prepare_japanese) text='Preparando recursos de voz de Apple en japonés; puede requerir una descarga inicial…';;
@@ -3459,6 +3471,7 @@ Materiales del curso: (arrastra los archivos aquí o indica sus rutas).
     ko:copy) text='복사';;
     ko:reconnecting) text='연결이 끊겼습니다. 다시 연결하는 중…';;
     ko:disconnected) text='연결이 끊겼습니다. 서비스에 연결되기를 기다리는 중입니다.';;
+    ko:share_link_unavailable) text='공유 링크를 사용할 수 없습니다. 페이지를 새로고침하여 다시 시도하세요.';;
     ko:waiting) text='자막을 기다리는 중…';;
     ko:local_only) text='이 강의는 호스트 Mac에서만 제어할 수 있습니다.';;
     ko:operation_failed) text='작업을 완료하지 못했습니다. 로그를 확인하세요.';;
@@ -3724,6 +3737,7 @@ Materiales del curso: (arrastra los archivos aquí o indica sus rutas).
     ko:key_kept) text='API 키는 키체인에 유지되었습니다.';;
     ko:key_invalid) text='이 키에 지원하지 않는 문자가 포함되어 저장하지 않았습니다. 나중에 앱 설정에서 키를 추가할 수 있습니다.';;
     ko:uninstall_running) text='LiveTrans가 실행 중입니다. 앱을 종료한 다음 제거하세요. 앱을 종료하면 플로팅 자막도 닫힙니다.';;
+    ko:uninstall_archive) text='{path}에 있는 강의 기록을 보호하기 위해 제거를 중단했습니다. 삭제될 폴더 밖으로 기록을 옮긴 후 설정에서 강의 기록 폴더를 변경하세요.';;
     ko:lecture_language) text='강의 언어';;
     ko:cli_source) text='강의 언어: en(영어) 또는 ja(일본어)';;
     ko:prepare_japanese) text='Apple 일본어 음성 인식 리소스를 준비하는 중입니다. 처음에는 다운로드가 필요할 수 있습니다…';;

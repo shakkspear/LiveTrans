@@ -766,11 +766,19 @@ class WebView:
         threading.Thread(target=run, daemon=True).start()
 
     def push(self, msg: dict, keep: bool = True):
-        if msg.get("type") == "end" or (msg.get("type") == "state" and (msg.get("ended") or msg.get("ending"))):
+        kind = msg.get("type")
+        closing = kind == "end" or (kind == "state" and (msg.get("ended") or msg.get("ending")))
+        if closing:
+            with self.lock:
+                if self.share_url:
+                    # Invalidate the published link before waiting for either child to exit.
+                    self.share_token = secrets.token_urlsafe(12)
+                    self.share_url = ""
             self.stop_overlay()
         with self.lock:
-            kind = msg.get("type")
             if kind == "share":
+                if self.state.ending or self.state.ended:
+                    return
                 self.share_url = msg["url"]
             elif kind == "partial":
                 self.partial = msg.get("text", "")
@@ -847,6 +855,18 @@ def spawn_reaper(owner_pid: int, child_pid: int):
                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 
+def stop_tunnel(proc):
+    """Reap cloudflared even when it ignores the normal shutdown signal."""
+    if proc.poll() is not None:
+        return
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=2)
+
+
 def start_tunnel(port: int, log_path, token: str, register=None, stop=None, timeout: float = 40.0):
     """开 Cloudflare 临时隧道（不用账号），返回 (进程, 朋友观看网址)。校园网拦 UDP，所以强制 http2。
     Runs in a background thread: register(proc) is called as soon as cloudflared exists so the class can always stop it."""
@@ -859,9 +879,10 @@ def start_tunnel(port: int, log_path, token: str, register=None, stop=None, time
     with open(log_path, "w") as log:
         proc = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--protocol", "http2",
                                  "--url", f"http://127.0.0.1:{port}"], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
-    spawn_reaper(os.getpid(), proc.pid)
     if register is not None and not register(proc):
-        proc.terminate(); return None, None
+        stop_tunnel(proc)
+        return None, None
+    spawn_reaper(os.getpid(), proc.pid)
     stopped = (lambda: stop is not None and stop.is_set())
     deadline = time.time() + timeout
     url = None

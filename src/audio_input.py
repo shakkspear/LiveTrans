@@ -144,7 +144,7 @@ def srt_text(events, mode='bilingual'):
     """
     if mode not in ('original', 'translation', 'bilingual'):
         raise ValueError('invalid_request')
-    from session import FAILED
+    from session import FAILED, event_translation
     entries = {}; run_bases = {}; last_end = 0.0
     for event in events:
         kind = event.get('type'); key = event.get('id')
@@ -163,7 +163,7 @@ def srt_text(events, mode='bilingual'):
             entries[key] = {**previous, **event, 'start': start}
             last_end = max(last_end, start + 3)
         elif kind in ('translation', 'zh') and key in entries:
-            entries[key]['translation'] = event.get('translation', event.get('zh', ''))
+            entries[key]['translation'] = event_translation(event)
         elif kind == 'discard':
             entries.pop(key, None)
     ordered = sorted(entries.values(), key=lambda e: e['start'])

@@ -225,6 +225,7 @@ function syncNative(){
     recapAvailable:!!currentState.recap_available,summary:!$('summarybtn').hidden&&!$('summarybtn').disabled,summaryCost:$('summarycost').textContent});
 }
 function renderClock(){
+  if(!localHost&&connection)return;  // Resume from the server clock only if the guest reconnects.
   const elapsed=Math.max(0,Math.floor((currentState.ended_at||Date.now()/1000)-(currentState.started_at||Date.now()/1000)));
   const hrs=Math.floor(elapsed/3600), mins=Math.floor(elapsed/60)%60, secs=elapsed%60;
   $('elapsed').textContent=(hrs?hrs+':'+String(mins).padStart(2,'0'):mins)+':'+String(secs).padStart(2,'0');
@@ -247,6 +248,10 @@ function renderState(s,sync=true){
   currentState=s;
   if(localHost&&s.web_font&&s.web_font!==size)setSize(s.web_font);
   document.body.classList.toggle('ended',!!s.ended);
+  if(s.ending||s.ended){
+    shareUrl='';$('share').hidden=true;
+    $('shareurl').removeAttribute('href');$('shareurl').textContent='';
+  }
   $('course-title').textContent=s.title||'';$('course-title').title=s.title||'';
   $('class-source').textContent=!s.ended&&s.audio_source?t('audio_'+s.audio_source):'';
   $('active-actions').hidden=!localHost||!!s.ended;$('target').hidden=!localHost||!!s.ended;
@@ -303,7 +308,7 @@ function handle(m){
   }else if(['translation','zh'].includes(m.type))addTranslation(m);
   else if(m.type==='discard'){
     flip(()=>{lines.get(m.id)?.remove();lines.delete(m.id);mark()});
-  }else if(m.type==='share'&&localHost){
+  }else if(m.type==='share'&&liveControls()){
     shareUrl=m.url;const a=$('shareurl');a.href=a.textContent=shareUrl;$('share').hidden=false;syncNative();
   }else if(m.type==='end'){
     plain($('live'),'');$('empty')?.remove();receipt=m;renderReceipt();toBottom();
@@ -533,17 +538,31 @@ $('srtform').onsubmit=async event=>{
   catch(e){$('srterr').textContent=e.message}
   finally{submit.disabled=false}
 };
-let since=0;
+let since=0,pollFailedAt=null,pollDelay=700;
+function guestStatus(key){
+  connection=key;$('dot').classList.remove('on');renderStatus();
+}
 async function poll(){
+  const request=new AbortController(),timeout=setTimeout(()=>request.abort(),10000);
   try{
-    const r=await fetch(P+'/poll?since='+since,{cache:'no-store'}),j=await r.json();
+    const r=await fetch(P+'/poll?since='+since,{cache:'no-store',signal:request.signal});
+    if(r.status===404||r.status===410)return guestStatus('share_link_unavailable');
     if(!r.ok)throw Error();
+    const j=await r.json();
     connection='';renderStatus();$('dot').classList.add('on');
     if(since===0||j.msgs.length>20)instantUntil=performance.now()+300;
     j.msgs.forEach(handle);applyAppearance(j.appearance);setDisplayStyle(j.display);since=j.next;
     if(j.partial!==$('live').textContent)handle({type:'partial',text:j.partial});
-  }catch(e){if(!currentState.ended){connection='reconnecting';$('dot').classList.remove('on');renderStatus()}}
-  setTimeout(poll,700)
+    if(currentState.ended||receipt)return guestStatus('ended');
+    pollFailedAt=null;pollDelay=700;
+  }catch{
+    // A closed tunnel and a network outage can look identical. Never infer class end from either.
+    pollFailedAt??=Date.now();
+    if(Date.now()-pollFailedAt>=60000)return guestStatus('share_link_unavailable');
+    guestStatus('reconnecting');
+    setTimeout(poll,pollDelay);pollDelay=Math.min(10000,pollDelay*2);return;
+  }finally{clearTimeout(timeout)}
+  setTimeout(poll,700);
 }
 function connect(){
   if(!localHost){if(P)poll();return}
