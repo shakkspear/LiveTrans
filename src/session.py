@@ -279,6 +279,12 @@ def count_words(text, source):
         cf.CFRelease(value)
 
 
+def event_translation(event):
+    # Earlier releases converted the failure marker along with Taiwanese and Hong Kong text.
+    value = event.get("translation", event.get("zh", ""))
+    return FAILED if value == "[翻譯失敗]" else value
+
+
 def transcript_entries(events, target='zh-Hans'):
     entries={}
     for event in events:
@@ -287,7 +293,7 @@ def transcript_entries(events, target='zh-Hans'):
             old=entries.get(key,{})
             entries[key]={**old,**event,'target':canonical_target(event.get('target',target)),'verified':kind=='en'}
         elif kind in ('zh','translation') and key in entries:
-            entries[key]['translation']=event.get('translation',event.get('zh',''))
+            entries[key]['translation']=event_translation(event)
         elif kind=='discard': entries.pop(key,None)
     return entries
 
@@ -557,6 +563,8 @@ def _convert_outside_glosses(text, convert, source_text):
     return ''.join(out)
 
 def normalize_script(text,target,source_text=''):
+    if text == FAILED:
+        return FAILED
     if target=='ja-JP':
         # Japanese typography: glosses take full-width brackets even when the model writes ASCII ones.
         return re.sub(r'\(([^()（）]+)\)', r'（\1）', text)
